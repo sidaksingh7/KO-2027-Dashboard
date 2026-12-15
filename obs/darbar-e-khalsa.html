@@ -7,7 +7,6 @@
   OBS Browser Source: width 1920, height 1080. Transparent background.
   Optional URL settings (after ?, joined with &):
     pa=...    Punjabi line      en=...    English line
-    tag=...   small gold label (use | to rotate several)
 -->
 <style>
 @font-face{font-family:'GHP Full Demi';src:url(dek/fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
@@ -17,24 +16,21 @@
 :root{--navy:#0b1630;--navy-2:#13294b;--gold:#b08a4e;--gold-light:#d9bd84;--cream:#f3e2b8;--white:#fff;--muted:#c5c2bb}
 html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
 
-.lt{position:absolute;left:80px;bottom:80px;height:130px;display:flex;align-items:center;
+.lt{position:absolute;left:70px;bottom:40px;height:260px;display:flex;align-items:center;
   animation:in .7s cubic-bezier(.2,.8,.2,1) both}
-.logo{position:relative;z-index:2;flex:none;width:130px;height:130px;border-radius:50%;background:var(--navy);
-  border:3px solid var(--gold);box-sizing:border-box;display:grid;place-items:center;
+.logo{position:relative;z-index:2;flex:none;width:260px;height:260px;border-radius:50%;background:var(--navy);
+  border:5px solid var(--gold);box-sizing:border-box;display:grid;place-items:center;
   box-shadow:0 8px 28px rgba(0,0,0,.5)}
-.logo img{width:96px}
-.strip{display:flex;align-items:stretch;height:76px;margin-left:-40px;
+.logo img{width:192px}
+.strip{display:flex;align-items:stretch;height:76px;margin-left:-70px;
   border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);box-sizing:border-box;
   box-shadow:0 8px 28px rgba(0,0,0,.45)}
 .damask{background:linear-gradient(rgba(11,22,48,.82),rgba(11,22,48,.82)),url(dek/textures/navy-damask-tile-1054.png) 0 0/300px}
-.body{padding:0 28px 0 62px;display:flex;align-items:center;gap:28px}
+.body{padding:0 34px 0 96px;display:flex;align-items:center;gap:28px}
 .titles{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
 .pa{font:400 36px/1 'GHP Full Demi',Marcellus,serif;color:var(--gold-light)}
 .sep{width:2px;height:28px;background:var(--gold);align-self:center;opacity:.8}
 .en{font:400 29px/1 Marcellus,serif;color:var(--white)}
-.tag{flex:none;font:600 12px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
-  white-space:nowrap;transition:opacity .5s}
-.tag.fade{opacity:0}
 
 .clock{flex:none;padding:0 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;
   border-left:1px solid rgba(176,138,78,.55);background-color:var(--navy-2);
@@ -55,7 +51,6 @@ html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hi
         <span class="sep"></span>
         <span class="en" id="en">Shaheedi Smagam &amp; Kirtan Darbar</span>
       </div>
-      <div class="tag" id="tag">Darbar-e-Khalsa · @darbarekhalsa</div>
     </div>
     <div class="clock damask">
       <div class="time" id="time"></div>
@@ -67,17 +62,6 @@ html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hi
 <script>
 const p = new URLSearchParams(location.search);
 for (const k of ['pa','en']) if (p.get(k)) document.getElementById(k).textContent = p.get(k);
-
-const tagEl = document.getElementById('tag');
-const tags = (p.get('tag') || tagEl.textContent).split('|').map(s => s.trim()).filter(Boolean);
-tagEl.textContent = tags[0];
-if (tags.length > 1) {
-  let i = 0;
-  setInterval(() => {
-    tagEl.classList.add('fade');
-    setTimeout(() => { i = (i + 1) % tags.length; tagEl.textContent = tags[i]; tagEl.classList.remove('fade'); }, 500);
-  }, 8000);
-}
 
 const timeEl = document.getElementById('time'), dateEl = document.getElementById('date');
 function tick() {
