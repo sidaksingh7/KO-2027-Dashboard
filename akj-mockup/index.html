@@ -239,6 +239,11 @@
   body.pat-shaheeds::before{opacity:.75;inset:-40px;background:url(shaheeds-bg.webp) center 25%/cover no-repeat;filter:blur(14px) brightness(.42) saturate(.9)}
   body.pat-shaheeds-soft::before{opacity:.8;inset:-12px;background:url(shaheeds-bg.webp) center 25%/cover no-repeat;filter:blur(3px) brightness(.5) saturate(.85)}
   body.pat-on main section h2,body.pat-shaheeds main section h2,body.pat-shaheeds-soft main section h2{text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  /* blurred Darbar Sahib photo inside the keertan panel */
+  .panel{isolation:isolate;overflow:hidden}
+  .panel::before{content:"";position:absolute;inset:-30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
+    background:url(panel-photo.webp) center 30%/cover no-repeat;filter:blur(7px) brightness(.55) saturate(.9)}
+  body.pp-on .panel::before{opacity:.75}
   /* Shaheeds collage as the backdrop behind the whole photo */
   body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
   body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
@@ -257,6 +262,7 @@
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
     <span class="grp"><small>Backdrop</small><span class="seg"><button data-k="bd" data-v="photo">Photo blur</button><button data-k="bd" data-v="soft">Shaheeds soft</button><button data-k="bd" data-v="heavy">Shaheeds blurred</button></span></span>
     <span class="grp"><small>Pattern</small><span class="seg"><button data-k="pat" data-v="off">Off</button><button data-k="pat" data-v="on">Damask</button><button data-k="pat" data-v="shaheeds-soft">Shaheeds soft</button><button data-k="pat" data-v="shaheeds">Shaheeds blurred</button></span></span>
+    <span class="grp"><small>Panel photo</small><span class="seg"><button data-k="pp" data-v="off">Off</button><button data-k="pp" data-v="on">Darbar Sahib</button></span></span>
     <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
   </div>
 </div>
@@ -398,7 +404,7 @@
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',bd:'photo',pat:'off',photo:'auto'};
+  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',bd:'photo',pat:'off',pp:'off',photo:'auto'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
@@ -407,6 +413,7 @@
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.body.classList.toggle('pat-on',st.pat==='on');
+    document.body.classList.toggle('pp-on',st.pp==='on');
     document.body.classList.toggle('pat-shaheeds',st.pat==='shaheeds');
     document.body.classList.toggle('pat-shaheeds-soft',st.pat==='shaheeds-soft');
     document.body.classList.toggle('bd-soft',st.bd==='soft');
