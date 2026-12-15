@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Private: AKJ.org mockup stays on this Mac only
+akj-mockup/
