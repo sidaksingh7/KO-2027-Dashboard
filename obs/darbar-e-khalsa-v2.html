@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Darbar-e-Khalsa – OBS Lower Third v2</title>
+<!--
+  Version 2: see-through full-width band. OBS Browser Source: 1920 x 1080.
+  Optional URL settings (after ?, joined with &):
+    en=...   English top line      pa=...   Punjabi second line
+    live=1   puts "LIVE:" in front of the top line
+-->
+<style>
+@font-face{font-family:'GHP Full Demi';src:url(dek/fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
+@font-face{font-family:Marcellus;src:url(dek/fonts/Marcellus-Regular.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(dek/fonts/Montserrat-600.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(dek/fonts/Montserrat-700.woff2)}
+:root{--navy:11,22,48;--gold:#b08a4e;--beige:#e9dcc0;--cream:#f3e2b8;--white:#fff}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+
+.band{position:absolute;left:0;right:0;bottom:0;height:190px;
+  background:linear-gradient(to top,rgba(var(--navy),.82) 0%,rgba(var(--navy),.62) 62%,rgba(var(--navy),0) 100%);
+  animation:in .7s ease-out both}
+.logo{position:absolute;left:44px;bottom:18px;width:136px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.rows{position:absolute;left:210px;right:56px;bottom:0;height:150px;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;height:74px}
+.row1{border-bottom:1px solid rgba(233,220,192,.38)}
+.slash{flex:none;width:10px;height:38px;background:var(--beige);transform:skewX(-22deg);border-radius:1px;margin-right:22px;opacity:.9}
+.en{font:400 40px/1 Marcellus,serif;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.en b{font:700 30px/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--cream);margin-right:14px}
+.clock{margin-left:auto;display:flex;align-items:center;flex:none;padding-left:30px;
+  font:600 32px/1 Montserrat,sans-serif;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.clock .slash{margin:0 24px 0 30px}
+.pa{font:400 46px/1 'GHP Full Demi',Marcellus,serif;color:var(--cream);white-space:nowrap;padding-left:32px;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+
+@keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <img class="logo" src="dek/logo/DEK-logo-white.png" alt="Darbar-e-Khalsa">
+  <div class="rows">
+    <div class="row row1">
+      <span class="slash"></span>
+      <span class="en" id="en">Shaheedi Smagam &amp; Kirtan Darbar (Darbar-E-Khalsa)</span>
+      <div class="clock">
+        <span id="date"></span>
+        <span class="slash"></span>
+        <span id="time"></span>
+      </div>
+    </div>
+    <div class="row">
+      <span class="pa" id="pa">ਸ਼ਹੀਦੀ ਸਮਾਗਮ ਅਤੇ ਕੀਰਤਨ ਦਰਬਾਰ</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const enEl = document.getElementById('en');
+if (p.get('en')) enEl.textContent = p.get('en');
+if (p.get('pa')) document.getElementById('pa').textContent = p.get('pa');
+if (p.get('live') === '1') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
+
+const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
+function tick() {
+  const d = new Date();
+  const wd = d.toLocaleDateString('en-US', { weekday: 'short' });
+  const dm = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  dateEl.textContent = `${wd}, ${dm}`;
+  timeEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
