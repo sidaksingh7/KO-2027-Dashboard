@@ -31,8 +31,7 @@ body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;backg
 .slash{flex:none;width:10px;height:38px;background:var(--gold-light);transform:skewX(-22deg);border-radius:1px;margin-right:22px}
 .en{font:400 40px/1 Marcellus,serif;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.en b{display:inline-block;vertical-align:4px;font:700 24px/1 Montserrat,sans-serif;letter-spacing:.14em;color:var(--white);
-  background:var(--crimson);padding:8px 12px 7px;border-radius:4px;margin-right:18px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.en b{font:700 30px/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--cream);margin-right:14px}
 .clock{margin-left:auto;display:flex;align-items:center;flex:none;padding-left:30px;
   font:600 32px/1 Montserrat,sans-serif;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.45)}
 .clock .slash{margin:0 24px 0 30px}
@@ -41,8 +40,8 @@ body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;backg
 .row2{position:relative}
 .item{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;opacity:0;transition:opacity .8s ease}
 .item.on{opacity:1}
-.msg{font:400 36px/1 Marcellus,serif;color:var(--white);white-space:nowrap;padding-left:32px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
-.msg b{font:600 32px/1 Montserrat,sans-serif;color:var(--gold-light);letter-spacing:.02em}
+.msg{font:400 33px/1 Marcellus,serif;color:rgba(255,255,255,.88);white-space:nowrap;padding-left:32px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.msg b{font:400 33px/1 Marcellus,serif;color:var(--gold-light)}
 
 @keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 </style>
@@ -72,8 +71,8 @@ body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;backg
 const p = new URLSearchParams(location.search);
 const enEl = document.getElementById('en');
 if (p.get('en')) enEl.textContent = p.get('en');
+if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
 if (p.get('pa')) document.getElementById('pa').textContent = p.get('pa');
-if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE'; enEl.prepend(b); }
 
 const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
 function tick() {
