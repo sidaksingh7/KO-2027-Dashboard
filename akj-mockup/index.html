@@ -236,7 +236,8 @@
   body::before{content:"";position:fixed;inset:-12px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
     background:url(damask-tile.webp) 0 0/160px 160px repeat;filter:blur(1px) brightness(.9)}
   body.pat-on::before{opacity:.7}
-  body.pat-on main section h2{text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  body.pat-shaheeds::before{opacity:.75;inset:-40px;background:url(shaheeds-bg.webp) center 25%/cover no-repeat;filter:blur(14px) brightness(.42) saturate(.9)}
+  body.pat-on main section h2,body.pat-shaheeds main section h2{text-shadow:0 2px 12px rgba(0,0,0,.5)}
   /* Shaheeds collage as the backdrop behind the whole photo */
   body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
   body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
@@ -254,7 +255,7 @@
     <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
     <span class="grp"><small>Backdrop</small><span class="seg"><button data-k="bd" data-v="photo">Photo blur</button><button data-k="bd" data-v="soft">Shaheeds soft</button><button data-k="bd" data-v="heavy">Shaheeds blurred</button></span></span>
-    <span class="grp"><small>Pattern</small><span class="seg"><button data-k="pat" data-v="off">Off</button><button data-k="pat" data-v="on">Damask</button></span></span>
+    <span class="grp"><small>Pattern</small><span class="seg"><button data-k="pat" data-v="off">Off</button><button data-k="pat" data-v="on">Damask</button><button data-k="pat" data-v="shaheeds">Shaheeds</button></span></span>
     <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
   </div>
 </div>
@@ -405,6 +406,7 @@
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.body.classList.toggle('pat-on',st.pat==='on');
+    document.body.classList.toggle('pat-shaheeds',st.pat==='shaheeds');
     document.body.classList.toggle('bd-soft',st.bd==='soft');
     document.body.classList.toggle('bd-heavy',st.bd==='heavy');
     document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]===b.dataset.v));
