@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Darbar-e-Khalsa – OBS Lower Third v2</title>
 <!--
-  Version 2: see-through full-width band. OBS Browser Source: 1920 x 1080.
+  Version 2: see-through full-width band. OBS Browser Source: 1920 x 1080 (it also scales to other widths).
   Optional URL settings (after ?, joined with &):
     en=...   English top line      pa=...   Punjabi second line
-    live=1   puts "LIVE:" in front of the top line
+    live=0   hides the "LIVE:" in front of the top line (for recordings)
 -->
 <style>
 @font-face{font-family:'GHP Full Demi';src:url(dek/fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
@@ -15,7 +15,8 @@
 @font-face{font-family:Montserrat;font-weight:600;src:url(dek/fonts/Montserrat-600.woff2)}
 @font-face{font-family:Montserrat;font-weight:700;src:url(dek/fonts/Montserrat-700.woff2)}
 :root{--navy:11,22,48;--gold:#b08a4e;--beige:#e9dcc0;--cream:#f3e2b8;--white:#fff}
-html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+html{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;background:transparent;overflow:hidden;transform-origin:0 100%}
 
 .band{position:absolute;left:0;right:0;bottom:0;height:190px;
   background:linear-gradient(to top,rgba(var(--navy),.82) 0%,rgba(var(--navy),.62) 62%,rgba(var(--navy),0) 100%);
@@ -43,7 +44,7 @@ html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hi
   <div class="rows">
     <div class="row row1">
       <span class="slash"></span>
-      <span class="en" id="en">Shaheedi Smagam &amp; Kirtan Darbar (Darbar-E-Khalsa)</span>
+      <span class="en" id="en">Darbar-e-Khalsa Annual Shaheedi Smagam 2026</span>
       <div class="clock">
         <span id="date"></span>
         <span class="slash"></span>
@@ -61,7 +62,7 @@ const p = new URLSearchParams(location.search);
 const enEl = document.getElementById('en');
 if (p.get('en')) enEl.textContent = p.get('en');
 if (p.get('pa')) document.getElementById('pa').textContent = p.get('pa');
-if (p.get('live') === '1') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
+if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
 
 const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
 function tick() {
@@ -73,6 +74,11 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+// Fit the 1920-wide design to whatever width the OBS source is set to, pinned to the bottom.
+function fit() { document.body.style.transform = `scale(${innerWidth / 1920})`; }
+fit();
+addEventListener('resize', fit);
 </script>
 </body>
 </html>
