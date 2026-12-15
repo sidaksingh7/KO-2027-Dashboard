@@ -2,155 +2,84 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Darbar-E-Khalsa – OBS Lower Bar</title>
-<meta name="viewport" content="width=1920,height=1080">
+<title>Darbar-e-Khalsa – OBS Lower Third</title>
 <!--
-  OBS Browser Source: width 1920, height 1080. Background is transparent.
-  Optional URL settings (add after ?, join with &):
-    title=Your%20Title      top line text
-    sub=Your%20Text         bottom line text (use | to rotate several lines)
-    logo=https://...png     logo image (default: dek-logo.png next to this file)
+  OBS Browser Source: width 1920, height 1080. Transparent background.
+  Optional URL settings (after ?, joined with &):
+    pa=...    Punjabi line      en=...    English line
+    tag=...   small gold label (use | to rotate several)
 -->
 <style>
-  :root {
-    --navy: #0b1f4b;
-    --navy-2: #12306e;
-    --blue: #3d8bff;
-    --white: #ffffff;
-    --ink: #0b1f4b;
-  }
-  html, body {
-    margin: 0; padding: 0;
-    width: 1920px; height: 1080px;
-    background: transparent;
-    overflow: hidden;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  }
-  .bar {
-    position: absolute;
-    left: 40px; right: 40px; bottom: 36px;
-    height: 132px;
-    animation: slideUp .7s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes slideUp { from { transform: translateY(180px); opacity: 0; } to { transform: none; opacity: 1; } }
+@font-face{font-family:'GHP Full Demi';src:url(dek/fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
+@font-face{font-family:Marcellus;src:url(dek/fonts/Marcellus-Regular.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(dek/fonts/Montserrat-600.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(dek/fonts/Montserrat-700.woff2)}
+:root{--navy:#0b1630;--navy-2:#13294b;--gold:#b08a4e;--gold-light:#d9bd84;--cream:#f3e2b8;--white:#fff;--muted:#c5c2bb}
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
 
-  .top {
-    position: absolute; left: 0; right: 0; top: 0; height: 64px;
-    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
-    border-radius: 14px 14px 0 0;
-    display: flex; align-items: center;
-    padding-left: 196px; padding-right: 36px;
-    color: var(--white);
-    box-shadow: 0 6px 18px rgba(0,0,0,.35);
-  }
-  .bottom {
-    position: absolute; left: 70px; right: 0; top: 64px; height: 68px;
-    background: rgba(255,255,255,.96);
-    border-radius: 0 0 14px 0;
-    clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%);
-    display: flex; align-items: center;
-    padding-left: 126px; padding-right: 36px;
-    color: var(--ink);
-    box-shadow: 0 6px 18px rgba(0,0,0,.25);
-    border-bottom: 5px solid var(--blue);
-    box-sizing: border-box;
-  }
-  .slash {
-    display: inline-block; width: 12px; height: 34px;
-    background: var(--blue);
-    transform: skewX(-20deg);
-    margin-right: 18px; flex: none;
-    border-radius: 2px;
-  }
-  .title {
-    font-size: 34px; font-weight: 700; letter-spacing: .3px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .clock {
-    margin-left: auto; display: flex; align-items: center;
-    font-size: 32px; font-weight: 600; white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-  }
-  .clock .slash { margin: 0 18px 0 26px; }
-  .sub {
-    font-size: 30px; font-weight: 500;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    transition: opacity .5s;
-  }
-  .sub.fade { opacity: 0; }
+.lt{position:absolute;left:80px;right:80px;bottom:72px;height:150px;display:flex;align-items:stretch;
+  box-shadow:0 10px 40px rgba(0,0,0,.45);animation:in .7s cubic-bezier(.2,.8,.2,1) both}
+.logo{flex:none;width:150px;background:var(--navy);display:grid;place-items:center;border-right:3px solid var(--gold)}
+.logo img{width:112px}
+.damask{background:linear-gradient(rgba(11,22,48,.82),rgba(11,22,48,.82)),url(dek/textures/navy-damask-tile-1054.png) 0 0/360px;
+  border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.body{flex:1;min-width:0;padding:0 44px 0 36px;display:flex;flex-direction:column;justify-content:center}
+.pa{font:400 50px/1.05 'GHP Full Demi',Marcellus,serif;color:var(--gold-light);white-space:nowrap}
+.en{font:400 34px/1.2 Marcellus,serif;color:var(--white);margin-top:6px;white-space:nowrap}
+.tag{font:600 18px/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:12px;
+  white-space:nowrap;transition:opacity .5s}
+.tag.fade{opacity:0}
 
-  .logo {
-    position: absolute; left: 28px; top: -22px;
-    width: 152px; height: 152px;
-    border-radius: 50%;
-    background: var(--white);
-    border: 6px solid var(--blue);
-    box-shadow: 0 6px 20px rgba(0,0,0,.45);
-    box-sizing: border-box;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden; z-index: 2;
-  }
-  .logo img { width: 88%; height: 88%; object-fit: contain; }
-  .logo .fallback {
-    display: none; color: var(--navy); text-align: center; line-height: 1;
-    font-weight: 800; font-size: 40px;
-  }
-  .logo .fallback small { display: block; font-size: 15px; font-weight: 700; margin-top: 6px; letter-spacing: 1px; }
-  .logo.noimg img { display: none; }
-  .logo.noimg .fallback { display: block; }
+.clock{flex:none;width:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  border-left:1px solid rgba(176,138,78,.55);background-color:var(--navy-2);
+  background-image:linear-gradient(rgba(19,41,75,.86),rgba(11,22,48,.9)),url(dek/textures/navy-damask-tile-1054.png);background-size:auto,360px}
+.time{font:400 54px/1 Marcellus,serif;color:var(--white);font-variant-numeric:tabular-nums}
+.rule{width:56px;height:2px;background:var(--gold);margin:14px 0 12px}
+.date{font:600 18px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+
+@keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-  <div class="bar">
-    <div class="logo" id="logo">
-      <img id="logoImg" alt="Darbar-E-Khalsa">
-      <div class="fallback">DEK<small>KHALSA</small></div>
-    </div>
-    <div class="top">
-      <span class="slash"></span>
-      <span class="title" id="title">Shaheedi Samagam (Darbar-E-Khalsa)</span>
-      <div class="clock">
-        <span id="date"></span>
-        <span class="slash"></span>
-        <span id="time"></span>
-      </div>
-    </div>
-    <div class="bottom">
-      <span class="sub" id="sub">Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</span>
-    </div>
+<div class="lt">
+  <div class="logo"><img src="dek/logo/DEK-logo-white.png" alt="Darbar-e-Khalsa"></div>
+  <div class="body damask">
+    <div class="pa" id="pa">ਸ਼ਹੀਦੀ ਸਮਾਗਮ ਅਤੇ ਕੀਰਤਨ ਦਰਬਾਰ</div>
+    <div class="en" id="en">Shaheedi Smagam &amp; Kirtan Darbar</div>
+    <div class="tag" id="tag">Darbar-e-Khalsa · @darbarekhalsa</div>
   </div>
+  <div class="clock damask">
+    <div class="time" id="time"></div>
+    <div class="rule"></div>
+    <div class="date" id="date"></div>
+  </div>
+</div>
 
 <script>
-  const p = new URLSearchParams(location.search);
-  if (p.get('title')) document.getElementById('title').textContent = p.get('title');
+const p = new URLSearchParams(location.search);
+for (const k of ['pa','en']) if (p.get(k)) document.getElementById(k).textContent = p.get(k);
 
-  const logo = document.getElementById('logo');
-  const img = document.getElementById('logoImg');
-  img.onerror = () => logo.classList.add('noimg');
-  img.src = p.get('logo') || 'dek-logo.png';
+const tagEl = document.getElementById('tag');
+const tags = (p.get('tag') || tagEl.textContent).split('|').map(s => s.trim()).filter(Boolean);
+tagEl.textContent = tags[0];
+if (tags.length > 1) {
+  let i = 0;
+  setInterval(() => {
+    tagEl.classList.add('fade');
+    setTimeout(() => { i = (i + 1) % tags.length; tagEl.textContent = tags[i]; tagEl.classList.remove('fade'); }, 500);
+  }, 8000);
+}
 
-  const subEl = document.getElementById('sub');
-  const subs = (p.get('sub') || subEl.textContent).split('|').map(s => s.trim()).filter(Boolean);
-  subEl.textContent = subs[0];
-  if (subs.length > 1) {
-    let i = 0;
-    setInterval(() => {
-      subEl.classList.add('fade');
-      setTimeout(() => { i = (i + 1) % subs.length; subEl.textContent = subs[i]; subEl.classList.remove('fade'); }, 500);
-    }, 8000);
-  }
-
-  const dateEl = document.getElementById('date');
-  const timeEl = document.getElementById('time');
-  function tick() {
-    const d = new Date();
-    const wd = d.toLocaleDateString('en-US', { weekday: 'short' });
-    const md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    dateEl.textContent = `${wd} ${md}`;
-    timeEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  }
-  tick();
-  setInterval(tick, 1000);
+const timeEl = document.getElementById('time'), dateEl = document.getElementById('date');
+function tick() {
+  const d = new Date();
+  timeEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const wd = d.toLocaleDateString('en-US', { weekday: 'short' });
+  const md = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  dateEl.textContent = `${wd} · ${md}`;
+}
+tick();
+setInterval(tick, 1000);
 </script>
 </body>
 </html>
