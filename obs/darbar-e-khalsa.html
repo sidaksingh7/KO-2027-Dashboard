@@ -23,19 +23,20 @@ html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hi
 .logo img{width:112px}
 .damask{background:linear-gradient(rgba(11,22,48,.82),rgba(11,22,48,.82)),url(dek/textures/navy-damask-tile-1054.png) 0 0/360px;
   border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.body{flex:1;min-width:0;padding:0 44px 0 36px;display:flex;flex-direction:column;justify-content:center}
+.body{flex:1;min-width:0;padding:0 30px 0 36px;display:flex;align-items:center;gap:24px}
+.titles{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .pa{font:400 58px/1.05 'GHP Full Demi',Marcellus,serif;color:var(--gold-light);white-space:nowrap}
 .en{font:400 40px/1.2 Marcellus,serif;color:var(--white);margin-top:8px;white-space:nowrap}
-.tag{font:600 15px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:12px;
+.tag{flex:none;align-self:center;text-align:right;font:600 14px/1.6 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
   white-space:nowrap;transition:opacity .5s}
 .tag.fade{opacity:0}
 
-.clock{flex:none;width:440px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+.clock{flex:none;width:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
   border-left:1px solid rgba(176,138,78,.55);background-color:var(--navy-2);
   background-image:linear-gradient(rgba(19,41,75,.86),rgba(11,22,48,.9)),url(dek/textures/navy-damask-tile-1054.png);background-size:auto,360px}
-.time{font:600 44px/1 Montserrat,sans-serif;letter-spacing:.02em;color:var(--white);font-variant-numeric:tabular-nums}
-.rule{width:56px;height:2px;background:var(--gold);margin:11px 0 11px}
-.date{font:600 17px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
+.time{font:600 48px/1 Montserrat,sans-serif;letter-spacing:.02em;color:var(--white);font-variant-numeric:tabular-nums}
+.rule{width:56px;height:2px;background:var(--gold);margin:14px 0 12px}
+.date{font:600 18px/1 Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cream)}
 
 @keyframes in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 </style>
@@ -44,14 +45,16 @@ html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hi
 <div class="lt">
   <div class="logo"><img src="dek/logo/DEK-logo-white.png" alt="Darbar-e-Khalsa"></div>
   <div class="body damask">
+    <div class="titles">
     <div class="pa" id="pa">ਸ਼ਹੀਦੀ ਸਮਾਗਮ ਅਤੇ ਕੀਰਤਨ ਦਰਬਾਰ</div>
     <div class="en" id="en">Shaheedi Smagam &amp; Kirtan Darbar</div>
+    </div>
+    <div class="tag" id="tag">Darbar-e-Khalsa · @darbarekhalsa</div>
   </div>
   <div class="clock damask">
     <div class="time" id="time"></div>
     <div class="rule"></div>
     <div class="date" id="date"></div>
-    <div class="tag" id="tag">Darbar-e-Khalsa · @darbarekhalsa</div>
   </div>
 </div>
 
