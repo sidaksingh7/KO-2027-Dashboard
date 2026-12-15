@@ -24,6 +24,9 @@
   .ribbon{background:rgba(var(--navy-rgb),.85);border-bottom:1px solid var(--glass-line);font-size:13px;padding:7px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:rgba(255,255,255,.75)}
   .ribbon b{color:var(--beige)}
   .ribbon a{text-decoration:underline}
+  .ribbon .opts{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center}
+  .ribbon .grp{display:inline-flex;align-items:center;gap:6px}
+  .ribbon .grp small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(233,220,192,.7)}
   .ribbon .seg{display:inline-flex;border:1px solid rgba(233,220,192,.3);border-radius:999px;overflow:hidden}
   .ribbon .seg button{border:0;background:transparent;padding:4px 12px;font:inherit;cursor:pointer;color:inherit}
   .ribbon .seg button.on{background:rgba(233,220,192,.16);color:var(--beige)}
@@ -34,8 +37,25 @@
     background:linear-gradient(180deg,rgba(var(--navy-rgb),.62) 0%,rgba(var(--navy-rgb),.28) 60%,rgba(var(--navy-rgb),0) 100%)}
   .bar{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 24px 28px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:.02em}
-  .brand img{height:42px;filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.4))}
-  nav{display:flex;gap:24px;font-size:14px;font-weight:400;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .brand{position:relative;z-index:2}
+  .logo{display:grid;place-items:center}
+  .logo img{height:46px;display:block}
+  .l-seal{border-radius:50%;background:rgba(var(--navy-rgb),.4);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .l-khanda{filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+  body:not(.logo-khanda) .l-khanda, body.logo-khanda .l-seal{display:none}
+  .navs{display:flex;gap:24px}
+  .navs nav{display:flex;gap:24px}
+  /* centred logo header (like current akj.org) */
+  body.hdr-center .bar{position:relative}
+  body.hdr-center .brand{position:absolute;left:50%;top:10px;transform:translateX(-50%)}
+  body.hdr-center .brand .word{display:none}
+  body.hdr-center .logo{padding:8px;border-radius:50%;background:rgba(var(--navy-rgb),.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(233,220,192,.25)}
+  body.hdr-center .logo img{height:112px}
+  body.hdr-center .l-seal{background:transparent;box-shadow:none}
+  body.hdr-center .navs{flex:1;display:grid;grid-template-columns:1fr 170px 1fr}
+  body.hdr-center .nav-l{justify-self:end} body.hdr-center .nav-r{grid-column:3}
+  body.hdr-center .bar{padding-bottom:34px}
+  nav{font-size:14px;font-weight:400;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.5)}
   nav a{opacity:.85} nav a:hover{opacity:1;color:var(--beige)}
   .bar .right{margin-left:auto;display:flex;gap:10px;align-items:center}
   .btn-ghost{border:1px solid rgba(255,255,255,.22);background:rgba(var(--navy-rgb),.2);backdrop-filter:blur(6px);border-radius:999px;padding:6px 16px;font-size:14px}
@@ -124,7 +144,12 @@
   .note{font-size:12px;color:var(--muted);margin-top:8px}
 
   @media (max-width:1000px){
-    nav{display:none}
+    .navs{display:none!important}
+    body.hdr-center .brand{position:static;transform:none;margin:0 auto}
+    body.hdr-center .logo img{height:72px}
+    body.hdr-center .bar{padding-bottom:20px}
+    body.hdr-center .right{position:absolute;right:16px;top:14px}
+    .ribbon .seg button{padding:4px 9px}
     /* soft blurred copy of the photo shows through the panel on phones */
     .hero-wrap::before{content:"";position:absolute;inset:0;background:url(https://new.akj.org/Media/BannerSlider/banner.jpg) center/cover;filter:blur(28px) brightness(.55);transform:scale(1.2)}
     .hero{min-height:0;display:flex;flex-direction:column}
@@ -140,21 +165,23 @@
 <body>
 
 <div class="ribbon">
-  <span><b>Design mockup</b> — suggested homepage layout for new.akj.org. Not the real site; links and search are placeholders.</span>
-  <span class="seg" role="group" aria-label="Layout option">
-    <button id="opt-side" class="on">Option A: side panel</button>
-    <button id="opt-over">Option B: floating panel</button>
-  </span>
-  <a href="feedback.html">Read the feedback notes</a>
+  <span><b>Design mockup</b> for new.akj.org — not the real site. Flip the options to compare. <a href="feedback.html">Feedback notes</a></span>
+  <div class="opts">
+    <span class="grp"><small>Logo</small><span class="seg"><button data-k="logo" data-v="seal">Round seal</button><button data-k="logo" data-v="khanda">Khanda</button></span></span>
+    <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
+    <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
+    <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
+  </div>
 </div>
 
 <div class="hero-wrap">
 <header>
   <div class="bar">
-    <a class="brand" href="#"><img src="https://new.akj.org/images/main-logo.png" alt="">AKJ.org</a>
-    <nav>
-      <a href="#">Programs</a><a href="#">Keertan</a><a href="#">Radio</a><a href="#">Shabad search</a><a href="#">Literature</a><a href="#">Gallery</a>
-    </nav>
+    <a class="brand" href="#"><span class="logo"><img class="l-seal" src="seal.png" alt="Akhand Kirtani Jatha"><img class="l-khanda" src="https://new.akj.org/images/main-logo.png" alt="AKJ"></span><span class="word">AKJ.org</span></a>
+    <div class="navs">
+      <nav class="nav-l"><a href="#">Programs</a><a href="#">Keertan</a><a href="#">Radio</a></nav>
+      <nav class="nav-r"><a href="#">Shabad search</a><a href="#">Literature</a><a href="#">Gallery</a></nav>
+    </div>
     <div class="right">
       <a class="live-pill" href="#"><i></i>LIVE</a>
       <a class="btn-ghost" href="#">Log in</a>
@@ -271,13 +298,21 @@
   document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
-  // layout options
-  const setLayout=o=>{document.body.classList.toggle('overlay',o==='over');
-    document.getElementById('opt-side').classList.toggle('on',o!=='over');document.getElementById('opt-over').classList.toggle('on',o==='over');
-    history.replaceState(null,'',o==='over'?'?layout=overlay':location.pathname)};
-  document.getElementById('opt-side').onclick=()=>setLayout('side');
-  document.getElementById('opt-over').onclick=()=>setLayout('over');
-  if(new URLSearchParams(location.search).get('layout')==='overlay')setLayout('over');
+  // design options (saved in the link, so a view can be shared)
+  const defs={logo:'seal',header:'left',layout:'side',photo:'auto'};
+  const st={...defs}; const qs=new URLSearchParams(location.search);
+  for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
+  function apply(){
+    document.body.classList.toggle('logo-khanda',st.logo==='khanda');
+    document.body.classList.toggle('hdr-center',st.header==='center');
+    document.body.classList.toggle('overlay',st.layout==='overlay');
+    document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]===b.dataset.v));
+    if(st.photo==='auto'){go(i)}else{go(+st.photo-1);clearInterval(timer)}
+    const q=new URLSearchParams(); for(const k in defs) if(st[k]!==defs[k]) q.set(k,st[k]);
+    history.replaceState(null,'',q.toString()?'?'+q:location.pathname);
+  }
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{st[b.dataset.k]=b.dataset.v;apply()});
+  apply();
 
   document.getElementById('radioBtn').onclick=e=>e.target.textContent=e.target.textContent.includes('▶')?'❚❚ Pause':'▶ Listen';
 </script>
