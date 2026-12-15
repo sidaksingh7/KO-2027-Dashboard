@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback on new.akj.org</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font:16px/1.6 "Open Sans",system-ui,sans-serif;color:#1d2333;background:#f6f1e6}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 22px 70px}
+  h1,h2{font-family:Lora,serif;color:#232b5e;line-height:1.25}
+  h1{font-size:32px;margin:0 0 6px} h2{font-size:22px;margin:34px 0 8px}
+  .sub{color:#667085;margin:0 0 24px}
+  .card{background:#fff;border-radius:12px;padding:18px 22px;box-shadow:0 1px 2px #0001}
+  li{margin:6px 0} a{color:#232b5e;font-weight:600}
+  .btn{display:inline-block;background:#232b5e;color:#fff;border-radius:8px;padding:10px 16px;text-decoration:none;margin:4px 6px 0 0}
+  code{background:#eef0f6;padding:1px 5px;border-radius:4px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Feedback on new.akj.org</h1>
+  <p class="sub">Homepage review, with a clickable mockup of the layout I'm suggesting.</p>
+  <a class="btn" href="./">Open the mockup (Option A)</a><a class="btn" href="./?layout=overlay">Option B</a>
+
+  <h2>The big ask: keep the main photos big</h2>
+  <div class="card">
+    <p>On the current akj.org, the historic photos fill the whole width of the screen, and they are what gives the site its feel. On the new site they've been shrunk into a strip of small cards, two at a time, and get cropped. I'd like to keep them as one large, full-width slideshow that leads the homepage.</p>
+    <p>Then, put keertan browsing and search in a <b>small panel on the right side of the photos</b>, so people can still get to keertan straight away without the photos losing their space:</p>
+    <ul>
+      <li>Tabs for <b>Keertan</b> and <b>Shabad search</b> with one search box</li>
+      <li>Quick filter chips (Live now, This week, Raensabaaee, by country)</li>
+      <li>Shortcuts to Live broadcast, AKJ Radio and Programs</li>
+      <li>The 5 latest keertan uploads with a play button</li>
+      <li>A small "Listen to AKJ.org Radio" player</li>
+    </ul>
+    <p><b>Option A</b> puts the panel beside the photos. <b>Option B</b> floats it over the right side of the photo with a frosted background. On phones, both stack: the photo goes on top and the panel sits under it.</p>
+  </div>
+
+  <h2>Things to fix</h2>
+  <div class="card">
+    <ul>
+      <li><b>Broken banner image:</b> <code>Media/BannerSlider/Akhand-Keertan-AKJ-ORG-5.jpg</code> doesn't load, and the dots say "1 of 4" while the code has 5 slides.</li>
+      <li><b>404 errors:</b> <code>/akj-media.json</code> is requested 3 times on every homepage load and comes back missing.</li>
+      <li><b>Empty "Upcoming Programs":</b> "No upcoming programs are listed for right now" on the homepage looks like the site isn't kept up. Show the next known program, or hide the box when there is nothing.</li>
+      <li><b>Historical Gallery</b> is only a heading and a link. Either show a few photos there or drop it from the homepage.</li>
+      <li><b>Spelling consistency:</b> the page heading says "Akhand Keertanee Jathaa" but the browser tab says "Akhand Kirtani Jatha". Pick one style and use it across the site.</li>
+      <li><b>Live:</b> when a program is live, show a clear red LIVE badge in the header that links straight to the stream.</li>
+    </ul>
+  </div>
+
+  <h2>What's working well</h2>
+  <div class="card">
+    <ul>
+      <li>Clean, simple navigation (Programs, Keertan, Radio, Shabad search, Literature).</li>
+      <li>The Keertan page filters (country, location, year, keertanee) and "Near me" are great.</li>
+      <li>The mobile bottom tab bar is easy to use.</li>
+      <li>The navy and cream colours fit the AKJ identity. The mockup uses the same palette.</li>
+    </ul>
+  </div>
+
+  <p class="sub" style="margin-top:30px">The mockup is a single HTML file, so feel free to take the layout and CSS from it. Photos and the logo are loaded from new.akj.org.</p>
+</div>
+</body>
+</html>

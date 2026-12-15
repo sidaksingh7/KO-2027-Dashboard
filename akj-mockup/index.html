@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKJ.org homepage – design mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@500;700&family=Lora:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#232b5e; --navy-deep:#141a3d;
+    --cream:#f3ead6; --beige:#e9dcc0; --ink:#1d2333; --muted:#667085;
+    --glass:rgba(20,26,61,.42); --glass-line:rgba(255,255,255,.16);
+    --panel-w:360px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(180deg,#eef0f6 0%,#f8f6f1 40%,#fff 100%)}
+  a{color:inherit;text-decoration:none}
+  .gur{font-family:"Noto Sans Gurmukhi",sans-serif}
+
+  /* mockup ribbon */
+  .ribbon{background:rgba(255,248,226,.85);font-size:13px;padding:7px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;color:#5a4a22}
+  .ribbon a{text-decoration:underline}
+  .ribbon .seg{display:inline-flex;border:1px solid rgba(90,74,34,.25);border-radius:999px;overflow:hidden}
+  .ribbon .seg button{border:0;background:transparent;padding:4px 12px;font:inherit;cursor:pointer;color:inherit}
+  .ribbon .seg button.on{background:rgba(35,43,94,.85);color:#fff}
+
+  /* hero: photo is full-bleed, everything else floats on it */
+  .hero-wrap{position:relative;background:var(--navy-deep)}
+  header{position:absolute;inset:0 0 auto 0;z-index:10;color:#fff;
+    background:linear-gradient(180deg,rgba(14,18,44,.72) 0%,rgba(14,18,44,.35) 65%,rgba(14,18,44,0) 100%)}
+  .bar{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 24px 26px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:20px;letter-spacing:.02em}
+  .brand img{height:42px;filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+  nav{display:flex;gap:24px;font-size:14px;font-weight:500;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  nav a{opacity:.85} nav a:hover{opacity:1}
+  .bar .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .btn-ghost{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:999px;padding:6px 16px;font-size:14px}
+  .live-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,120,120,.45);background:rgba(200,40,50,.22);backdrop-filter:blur(6px);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600;letter-spacing:.06em}
+  .live-pill i{width:7px;height:7px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 8px #ff6b6b;animation:pulse 1.4s infinite}
+  @keyframes pulse{50%{opacity:.25}}
+
+  .hero{position:relative;min-height:620px}
+  .slides{position:absolute;inset:0;overflow:hidden}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+  .slide.on{opacity:1}
+  .slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .slide::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(14,18,44,0) 45%,rgba(14,18,44,.55) 85%,rgba(14,18,44,.8) 100%)}
+  .caption{position:absolute;left:36px;bottom:40px;z-index:2;color:#fff;max-width:600px}
+  .caption .gur{font-size:30px;line-height:1.3;color:var(--beige);font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+  .caption .rule{height:1px;width:320px;max-width:80%;margin:10px 0;background:linear-gradient(90deg,rgba(233,220,192,.7),rgba(233,220,192,0))}
+  .caption p{margin:0 0 14px;font-size:15px;opacity:.88}
+  .caption a{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;font-weight:600;font-size:14px;border-radius:999px;padding:8px 18px}
+  .caption a:hover{background:rgba(255,255,255,.22)}
+  .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+  .arrow:hover{background:rgba(255,255,255,.2)}
+  .arrow.prev{left:18px}.arrow.next{right:calc(var(--panel-w) + 18px)}
+  .dots{position:absolute;right:calc(var(--panel-w) + 26px);bottom:26px;z-index:3;display:flex;gap:8px}
+  .dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.4);cursor:pointer;padding:0;transition:width .3s}
+  .dots button.on{background:rgba(255,255,255,.9);width:22px;border-radius:5px}
+
+  /* Option A: glass column attached to the right edge */
+  .panel{position:absolute;top:0;right:0;bottom:0;width:var(--panel-w);z-index:5;color:#fff;display:flex;flex-direction:column;
+    padding-top:78px;
+    background:linear-gradient(180deg,rgba(14,18,44,.55),rgba(20,26,61,.38) 60%,rgba(14,18,44,.6));
+    backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+    border-left:1px solid var(--glass-line)}
+  .tabs{display:flex;margin:0 18px;border-bottom:1px solid var(--glass-line)}
+  .tabs button{flex:1;border:0;background:none;padding:12px 0 10px;font:500 14px "Open Sans";color:rgba(255,255,255,.6);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tabs button.on{color:#fff;border-color:var(--beige)}
+  .panel-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+  .search{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:0 14px;height:42px}
+  .search:focus-within{border-color:rgba(233,220,192,.7);background:rgba(255,255,255,.14)}
+  .search input{border:0;outline:0;flex:1;font:14.5px "Open Sans";min-width:0;background:transparent;color:#fff}
+  .search input::placeholder{color:rgba(255,255,255,.55)}
+  .search svg{flex:none;color:rgba(255,255,255,.6)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:999px;padding:4px 11px;cursor:pointer;color:rgba(255,255,255,.85)}
+  .chip:hover{border-color:rgba(233,220,192,.6);color:var(--beige)}
+  .quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .quick a{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:12px;padding:9px 6px;text-align:center;font-size:12px;font-weight:500;color:rgba(255,255,255,.9)}
+  .quick a span{display:block;font-size:17px;margin-bottom:2px}
+  .quick a:hover{background:rgba(255,255,255,.12)}
+  .list-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(233,220,192,.85)}
+  .list-h a{text-transform:none;letter-spacing:0;font-weight:500;color:rgba(255,255,255,.75)}
+  .list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+  .list li a{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:8px}
+  .list li a:hover{background:rgba(255,255,255,.07)}
+  .play{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(233,220,192,.55);color:var(--beige);display:grid;place-items:center;font-size:10px}
+  .list .t{font-size:13.5px;font-weight:500;line-height:1.3}
+  .list .m{font-size:12px;color:rgba(255,255,255,.55)}
+  .radio{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;font-size:12.5px;color:rgba(255,255,255,.75)}
+  .radio b{display:block;color:#fff;font-weight:600}
+  .radio button{margin-left:auto;border:1px solid rgba(233,220,192,.5);background:rgba(233,220,192,.12);color:var(--beige);border-radius:999px;padding:6px 13px;font:500 12px "Open Sans";cursor:pointer}
+  .hidden{display:none!important}
+
+  /* Option B: same glass, floating as a rounded card */
+  body.overlay .panel{top:84px;right:24px;bottom:24px;border-radius:18px;padding-top:4px;
+    border:1px solid var(--glass-line);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  body.overlay .arrow.next{right:calc(var(--panel-w) + 40px)}
+  body.overlay .dots{right:calc(var(--panel-w) + 48px)}
+
+  /* below the fold: light, airy, no solid blocks */
+  .hukam{text-align:center;padding:34px 16px 10px}
+  .hukam .gur{font-size:26px;color:var(--navy);font-weight:500}
+  .hukam p{margin:4px 0 10px;color:var(--muted)}
+  .hukam a{color:var(--navy);font-weight:600;border-bottom:1px solid rgba(35,43,94,.3)}
+  main{max-width:1200px;margin:0 auto;padding:30px 24px 60px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  section h2{font-family:Lora,serif;color:var(--navy);margin:0 0 12px;font-size:23px;font-weight:600}
+  .card{border:1px solid rgba(35,43,94,.1);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border-radius:16px;padding:18px}
+  .prog{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(35,43,94,.08)}
+  .date{flex:none;width:54px;text-align:center;border-radius:12px;border:1px solid rgba(35,43,94,.18);background:rgba(35,43,94,.05);color:var(--navy);padding:6px 0;line-height:1.1}
+  .date b{display:block;font-size:20px;font-weight:600}.date small{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  .books{display:flex;gap:12px}
+  .book{flex:1;aspect-ratio:3/4;border-radius:12px;padding:12px;color:var(--navy);display:flex;flex-direction:column;justify-content:space-between;font-size:13px;
+    border:1px solid rgba(35,43,94,.12);background:linear-gradient(160deg,var(--tint),rgba(255,255,255,.4))}
+  .book small{letter-spacing:.08em;opacity:.7}
+  footer{color:rgba(35,43,94,.7);text-align:center;font-size:13px;padding:22px;border-top:1px solid rgba(35,43,94,.1);
+    background:linear-gradient(180deg,rgba(35,43,94,0),rgba(35,43,94,.06))}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+
+  @media (max-width:1000px){
+    nav{display:none}
+    .hero{min-height:0;display:flex;flex-direction:column}
+    .slides{position:relative;aspect-ratio:1920/870;min-height:300px}
+    .panel,body.overlay .panel{position:relative;inset:auto;width:auto;border-radius:0;box-shadow:none;border:0;padding-top:4px;
+      background:linear-gradient(180deg,rgba(20,26,61,.92),rgba(20,26,61,.82))}
+    .arrow.next,body.overlay .arrow.next{right:16px} .dots,body.overlay .dots{right:22px}
+    .caption{left:18px;bottom:18px}.caption .gur{font-size:20px}.caption p,.caption .rule{display:none}
+    main{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <span><b>Design mockup</b> — suggested homepage layout for new.akj.org. Not the real site; links and search are placeholders.</span>
+  <span class="seg" role="group" aria-label="Layout option">
+    <button id="opt-side" class="on">Option A: side panel</button>
+    <button id="opt-over">Option B: floating panel</button>
+  </span>
+  <a href="feedback.html">Read the feedback notes</a>
+</div>
+
+<div class="hero-wrap">
+<header>
+  <div class="bar">
+    <a class="brand" href="#"><img src="https://new.akj.org/images/main-logo.png" alt="">AKJ.org</a>
+    <nav>
+      <a href="#">Programs</a><a href="#">Keertan</a><a href="#">Radio</a><a href="#">Shabad search</a><a href="#">Literature</a><a href="#">Gallery</a>
+    </nav>
+    <div class="right">
+      <a class="live-pill" href="#"><i></i>LIVE</a>
+      <a class="btn-ghost" href="#">Log in</a>
+    </div>
+  </div>
+</header>
+  <div class="hero">
+    <!-- BIG PHOTOS: kept full size, like the current akj.org -->
+    <div class="slides" id="slides">
+      <div class="slide on"><img src="https://new.akj.org/Media/BannerSlider/banner.jpg" alt="Akhand Keertan smaagam"></div>
+      <div class="slide"><img src="https://new.akj.org/Media/BannerSlider/1978-Shaheeds-Akal-Takht-2.jpg" alt="1978 Shaheeds"></div>
+      <div class="slide"><img src="https://new.akj.org/Media/BannerSlider/Sikh-Literature-Books-3.jpg" alt="Sikh literature"></div>
+      <div class="slide"><img src="https://new.akj.org/Media/BannerSlider/Sikh-Words-Glossary-4.jpg" alt="Sikh words glossary"></div>
+      <div class="caption">
+        <div class="gur">ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ ਵਾਹਿਗੁਰੂ</div>
+        <div class="rule"></div>
+        <p>Akhand Keertanee Jathaa — keertan, literature and programs from the Sangat.</p>
+        <a href="#">Today's Hukamnama →</a>
+      </div>
+      <button class="arrow prev" aria-label="Previous photo">‹</button>
+      <button class="arrow next" aria-label="Next photo">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <!-- SMALL KIRTAN PANEL on the right -->
+    <aside class="panel" aria-label="Keertan browsing and search">
+      <div class="tabs" role="tablist">
+        <button class="on" data-tab="k">Keertan</button>
+        <button data-tab="s">Shabad search</button>
+      </div>
+      <div class="panel-body">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" placeholder="Search keertanee, smaagam or place…">
+        </label>
+
+        <div data-pane="k" class="chips">
+          <span class="chip">Live now</span><span class="chip">This week</span><span class="chip">Raensabaaee</span>
+          <span class="chip">Punjab</span><span class="chip">UK</span><span class="chip">Canada</span><span class="chip">USA</span>
+        </div>
+        <div data-pane="s" class="chips hidden">
+          <span class="chip">First letters</span><span class="chip">Full word</span><span class="chip">English</span><span class="chip">Ang number</span>
+        </div>
+
+        <div class="quick">
+          <a href="#"><span>📡</span>Live broadcast</a>
+          <a href="#"><span>📻</span>AKJ Radio</a>
+          <a href="#"><span>📅</span>Programs</a>
+        </div>
+
+        <div class="list-h"><span>Latest keertan</span><a href="#">View all →</a></div>
+        <ul class="list" id="list">
+          <li><a href="https://www.youtube.com/watch?v=Wgy3f2qmu_8"><span class="play">▶</span><span><span class="t">Patna Sahib · Evening Keertan</span><br><span class="m">Dec 14, 2026 · Replay</span></span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=nW4L16FOiF0"><span class="play">▶</span><span><span class="t">Patna Sahib · Morning Keertan</span><br><span class="m">Dec 14, 2026 · Replay</span></span></a></li>
+          <li><a href="#"><span class="play">▶</span><span><span class="t">Moga Smaagam</span><br><span class="m">November 2026</span></span></a></li>
+          <li><a href="#"><span class="play">▶</span><span><span class="t">Batala Smaagam</span><br><span class="m">August 2025 · 17 recordings</span></span></a></li>
+          <li><a href="#"><span class="play">▶</span><span><span class="t">Chandigarh Smaagam</span><br><span class="m">August 2025 · 30 recordings</span></span></a></li>
+        </ul>
+
+        <div class="radio">
+          <span>📻</span><span><b>AKJ.org Radio</b>24/7 keertan</span>
+          <button id="radioBtn">▶ Listen</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="hukam">
+  <div class="gur">ਅੱਜ ਦਾ ਹੁਕਮਨਾਮਾ</div>
+  <p>Today's Hukamnama from Sri Darbar Sahib</p>
+  <a href="#">Read today's Hukamnama →</a>
+</div>
+
+<main>
+  <section>
+    <h2>Upcoming Programs</h2>
+    <div class="card">
+      <div class="prog"><div class="date"><small>Dec</small><b>27</b></div><div><b>Example smaagam</b><br><span class="note">City · Raensabaaee keertan</span></div></div>
+      <div class="prog"><div class="date"><small>Jan</small><b>10</b></div><div><b>Example smaagam</b><br><span class="note">City · Evening keertan</span></div></div>
+      <p class="note">If nothing is scheduled, show the next known program or hide this box instead of "No upcoming programs".</p>
+    </div>
+  </section>
+  <section>
+    <h2>Books of the Jathaa</h2>
+    <div class="books">
+      <div class="book" style="--tint:rgba(35,43,94,.16)"><small>BOOK OF THE MONTH</small><b class="gur">ਪੁਸਤਕ</b></div>
+      <div class="book" style="--tint:rgba(44,90,74,.14)"><small>FURTHER READING</small><b>Kurbani</b></div>
+      <div class="book" style="--tint:rgba(150,110,50,.16)"><small>FURTHER READING</small><b>Literature</b></div>
+    </div>
+  </section>
+</main>
+
+<footer>This site and organization has allegiance to Sri Akal Takht Sahib · Design mockup only</footer>
+
+<script>
+  // slideshow
+  const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
+  let i=0, timer;
+  slides.forEach((_,n)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(n+1));b.onclick=()=>go(n);dots.appendChild(b)});
+  function go(n){slides[i].classList.remove('on');dots.children[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots.children[i].classList.add('on');clearInterval(timer);timer=setInterval(()=>go(i+1),6000)}
+  document.querySelector('.prev').onclick=()=>go(i-1);
+  document.querySelector('.next').onclick=()=>go(i+1);
+  go(0);
+
+  // tabs
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.pane!==b.dataset.tab));
+    document.getElementById('q').placeholder=b.dataset.tab==='k'?'Search keertanee, smaagam or place…':'Search Gurbani by first letters, e.g. ਸਸਹ…';
+  });
+
+  // live filter of the demo list
+  document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();
+    document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
+
+  // layout options
+  const setLayout=o=>{document.body.classList.toggle('overlay',o==='over');
+    document.getElementById('opt-side').classList.toggle('on',o!=='over');document.getElementById('opt-over').classList.toggle('on',o==='over');
+    history.replaceState(null,'',o==='over'?'?layout=overlay':location.pathname)};
+  document.getElementById('opt-side').onclick=()=>setLayout('side');
+  document.getElementById('opt-over').onclick=()=>setLayout('over');
+  if(new URLSearchParams(location.search).get('layout')==='overlay')setLayout('over');
+
+  document.getElementById('radioBtn').onclick=e=>e.target.textContent=e.target.textContent.includes('▶')?'❚❚ Pause':'▶ Listen';
+</script>
+</body>
+</html>
