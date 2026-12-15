@@ -163,6 +163,62 @@
     .caption{left:18px;bottom:18px}.caption .gur{font-size:20px}.caption p,.caption .rule{display:none}
     main{grid-template-columns:1fr}
   }
+  /* lower sections */
+  main{display:block;max-width:1200px}
+  main section{margin-bottom:56px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+  .sec-head h2{margin:0 0 4px} .sec-head p{margin:0;color:var(--muted);font-size:14px}
+  .more{color:var(--beige);font-size:14px;white-space:nowrap;border-bottom:1px solid rgba(233,220,192,.3)}
+  .prog-row{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+  .prog-row .prog{border:0;padding:0}
+  .prog-row .more{margin-left:auto}
+  .pill{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 18px;font-size:14px;color:#fff}
+  .pill:hover{background:rgba(255,255,255,.06)}
+  .pill.solidish{border-color:rgba(233,220,192,.5);background:rgba(233,220,192,.1);color:var(--beige)}
+
+  .books-band{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:36px;align-items:center;padding:32px;border-radius:20px;
+    border:1px solid var(--glass-line);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+  .bb-text h2{font-size:28px;margin:0 0 10px}
+  .bb-text p{color:rgba(255,255,255,.7);line-height:1.6;margin:0 0 18px}
+  .bb-btns{display:flex;gap:10px;flex-wrap:wrap}
+  .bb-books{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .bk{display:flex;flex-direction:column;gap:10px}
+  .bk-cover{position:relative;aspect-ratio:4/3.3;border-radius:6px 12px 12px 6px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+    border:1px solid rgba(var(--c),.45);background:linear-gradient(160deg,rgba(var(--c),.38),rgba(var(--c),.12) 70%,rgba(var(--c),.05));
+    backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .25s}
+  .bk-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:6px 0 0 6px;background:rgba(var(--c),.55)}
+  .bk:hover .bk-cover{transform:translateY(-4px)}
+  .bk-cover small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--beige);opacity:.85;padding-bottom:8px;border-bottom:1px solid rgba(233,220,192,.25);align-self:stretch}
+  .bk-cover b{font-family:Lora,serif;font-size:19px;font-weight:500;line-height:1.35}
+  .bk-cover b.gur{font-family:"Noto Sans Gurmukhi",sans-serif;font-size:18px}
+  .bk-cover span{font-size:12px;color:rgba(255,255,255,.7)}
+  .bk-read{font-size:13px;color:var(--beige)}
+
+  .lit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .lit{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--glass-line);display:block}
+  .lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .lit::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--navy-rgb),.05) 20%,rgba(var(--navy-rgb),.78) 100%)}
+  .lit:hover img{transform:scale(1.06)}
+  .lit-t{position:absolute;left:14px;right:40px;bottom:12px;z-index:2;display:flex;flex-direction:column}
+  .lit-t b{font-family:Lora,serif;font-weight:500;font-size:18px}
+  .lit-t small{font-size:12px;color:rgba(255,255,255,.7)}
+  .lit-go{position:absolute;right:12px;bottom:12px;z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(233,220,192,.45);color:var(--beige);background:rgba(var(--navy-rgb),.25);backdrop-filter:blur(6px);font-size:13px}
+
+  .gal-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:150px;gap:10px}
+  .gal-grid a{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--glass-line)}
+  .gal-grid a:first-child{grid-column:span 2;grid-row:span 2}
+  .gal-grid img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .5s,filter .5s}
+  .gal-grid a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(var(--navy-rgb),.45));transition:opacity .4s}
+  .gal-grid a:hover img{transform:scale(1.05);filter:saturate(1)}
+  .gal-grid a:hover::after{opacity:0}
+  @media (max-width:1000px){
+    .books-band{grid-template-columns:1fr;padding:22px}
+    .bb-books{gap:10px} .bk-cover b{font-size:15px} .bk-cover{padding:12px 10px}
+    .lit-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:110px}
+    .prog-row .more{margin-left:0}
+  }
 </style>
 </head>
 <body>
@@ -260,21 +316,32 @@
 </div>
 
 <main>
-  <section>
+  <section class="programs">
     <h2>Upcoming Programs</h2>
-    <div class="card">
+    <div class="card prog-row">
       <div class="prog"><div class="date"><small>Dec</small><b>27</b></div><div><b>Example smaagam</b><br><span class="note">City · Raensabaaee keertan</span></div></div>
       <div class="prog"><div class="date"><small>Jan</small><b>10</b></div><div><b>Example smaagam</b><br><span class="note">City · Evening keertan</span></div></div>
-      <p class="note">If nothing is scheduled, show the next known program or hide this box instead of "No upcoming programs".</p>
+      <a class="more" href="#">All programs →</a>
     </div>
   </section>
-  <section>
-    <h2>Books of the Jathaa</h2>
-    <div class="books">
-      <div class="book" style="--tint:rgba(60,80,170,.22)"><small>BOOK OF THE MONTH</small><b class="gur">ਪੁਸਤਕ</b></div>
-      <div class="book" style="--tint:rgba(50,120,100,.2)"><small>FURTHER READING</small><b>Kurbani</b></div>
-      <div class="book" style="--tint:rgba(200,160,90,.2)"><small>FURTHER READING</small><b>Literature</b></div>
+
+  <section class="books-band">
+    <div class="bb-text">
+      <h2>Books of the Jathaa</h2>
+      <p>Explore Gurmat, the history of the Jathaa and the writings of Bhai Sahib Bhai Randhir Singh Ji.</p>
+      <div class="bb-btns"><a class="pill solidish" href="#">Browse all books →</a><a class="pill" href="#">Audio books</a></div>
     </div>
+    <div class="bb-books"><a class="bk" href="https://new.akj.org/Media/Books/1978DeShaheedeeSaake_Final.pdf" style="--c:60,80,170"><span class="bk-cover"><small>Book of the month</small><b class="gur">੧੯੭੮ ਦੇ ਸ਼ਹੀਦੀ ਸਾਕੇ</b><span>Bhai Gurdeep Singh Jee</span></span><span class="bk-read">Read PDF →</span></a><a class="bk" href="https://new.akj.org/Media/Books/Kurbani_3rdEd_eVersion.pdf" style="--c:50,130,105"><span class="bk-cover"><small>Further reading</small><b class="">Kurbani - 3rd Edition</b><span>Akhand Kirtani Jatha U.K.</span></span><span class="bk-read">Read PDF →</span></a><a class="bk" href="https://new.akj.org/Media/Books/Kurbani.pdf" style="--c:190,130,80"><span class="bk-cover"><small>Further reading</small><b class="">Kurbani - 2nd Edition</b><span>Akhand Kirtani Jatha U.K.</span></span><span class="bk-read">Read PDF →</span></a></div>
+  </section>
+
+  <section class="literature">
+    <div class="sec-head"><div><h2>Literature</h2><p>Explore Sikh history, Gurmat, and the writings of the Jathaa.</p></div><a class="more" href="#">All literature →</a></div>
+    <div class="lit-grid"><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgbook.jpg" alt=""><span class="lit-t"><b>Books</b><small>Explore books and read by chapter.</small></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgtracts.jpg" alt=""><span class="lit-t"><b>Tracts</b><small>Short publications on Gurmat and Sikh life.</small></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgarticles.jpg" alt=""><span class="lit-t"><b>Articles</b><small>Read reflections, history, and teachings.</small></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgdocumentaries.jpg" alt=""><span class="lit-t"><b>Documentaries</b><small>Watch stories from Sikh history.</small></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorglectures.jpg" alt=""><span class="lit-t"><b>Lectures</b></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgfaq.jpg" alt=""><span class="lit-t"><b>FAQ</b></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgmagazines.jpg" alt=""><span class="lit-t"><b>Magazines</b></span><span class="lit-go">→</span></a><a class="lit" href="#"><img loading="lazy" src="https://new.akj.org/Media/LiteratureIcons/akjdotorgchildren-corner.jpg" alt=""><span class="lit-t"><b>Children Corner</b></span><span class="lit-go">→</span></a></div>
+  </section>
+
+  <section class="gallery">
+    <div class="sec-head"><div><h2>Historical Gallery</h2><p>Photographs from the Sangat over the years.</p></div><a class="more" href="#">Explore the gallery →</a></div>
+    <div class="gal-grid"><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/61832a97-8ea8-47df-9480-a723ddf86577.jpg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/85cc002c-bd60-4bf9-a24b-0d27b68619ca.jpeg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/55e4eca2-dd46-4dcc-8d52-4886c8a3818c.jpg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/ee2f97d9-0c20-4068-9ad0-d18571e77161.jpg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/72098f75-e95f-4432-b398-2c252058200c.jpg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/ff967e0f-9d29-4ed0-ab78-8af2c44fdfad.jpeg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/f845808a-068c-4ff1-9cde-525dd8aeb329.jpeg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/c39e3ef1-ddb3-4bee-bdfd-6efed5ed6b6b.jpeg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/eb63e031-0356-4cfe-8487-b191a462943d.jpeg" alt="Historical photo of the Sangat"></a><a href="#"><img loading="lazy" src="https://akjgallery.s3.us-east-2.amazonaws.com/2c3baefe-0fd2-432a-8e71-49e0f15fbf63.jpeg" alt="Historical photo of the Sangat"></a></div>
   </section>
 </main>
 
