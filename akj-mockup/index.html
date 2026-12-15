@@ -232,6 +232,15 @@
   .navs nav a{padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(200,205,220,.08);
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none;transition:background .2s,border-color .2s}
   .navs nav a:hover{background:rgba(200,205,220,.16);border-color:rgba(233,220,192,.4)}
+  /* navy damask behind the whole page, softly blurred; glass cards and panels let it show through */
+  body::before{content:"";position:fixed;inset:-12px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;
+    background:url(damask.webp) center/cover;filter:blur(2px) brightness(.9)}
+  body.pat-on::before{opacity:.7}
+  body.pat-on main section h2{text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  /* Shaheeds collage as the backdrop behind the whole photo */
+  body.bd-soft .slide::before,body.bd-heavy .slide::before{background:url(shaheeds-bg.webp) center 20%/cover}
+  body.bd-soft .slide::before{filter:blur(4px) brightness(.6) saturate(.9)}
+  body.bd-heavy .slide::before{filter:blur(14px) brightness(.5)}
   @media (max-width:1000px){ body.fit-whole .slide img{position:static;width:100%;height:100%;max-width:none;object-fit:cover} body.fit-whole .slide::before{opacity:0} }
 </style>
 </head>
@@ -244,6 +253,8 @@
     <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
     <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
     <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
+    <span class="grp"><small>Backdrop</small><span class="seg"><button data-k="bd" data-v="photo">Photo blur</button><button data-k="bd" data-v="soft">Shaheeds soft</button><button data-k="bd" data-v="heavy">Shaheeds blurred</button></span></span>
+    <span class="grp"><small>Pattern</small><span class="seg"><button data-k="pat" data-v="off">Off</button><button data-k="pat" data-v="on">Damask</button></span></span>
     <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
   </div>
 </div>
@@ -385,7 +396,7 @@
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',photo:'auto'};
+  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',bd:'photo',pat:'off',photo:'auto'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
@@ -393,6 +404,9 @@
     document.body.classList.toggle('hdr-center',st.header==='center');
     document.body.classList.toggle('overlay',st.layout==='overlay');
     document.body.classList.toggle('fit-whole',st.fit==='whole');
+    document.body.classList.toggle('pat-on',st.pat==='on');
+    document.body.classList.toggle('bd-soft',st.bd==='soft');
+    document.body.classList.toggle('bd-heavy',st.bd==='heavy');
     document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]===b.dataset.v));
     if(st.photo==='auto'){go(i)}else{go(+st.photo-1);clearInterval(timer)}
     const q=new URLSearchParams(); for(const k in defs) if(st[k]!==defs[k]) q.set(k,st[k]);
