@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AKJ.org homepage – design mockup</title>
+<title>AKJ.Org homepage – design mockup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@500;700&family=Lora:wght@600&display=swap" rel="stylesheet">
@@ -219,6 +219,20 @@
     .gal-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:110px}
     .prog-row .more{margin-left:0}
   }
+  /* whole-photo mode: full picture sits left of the keertan panel, blurred copy fills the rest */
+  .slide::before{content:"";position:absolute;inset:-40px;background:var(--bg) center/cover;filter:blur(30px) brightness(.5);opacity:0;transition:opacity .4s}
+  body.fit-whole .slide::before{opacity:1}
+  body.fit-whole .slide img{position:absolute;top:76px;bottom:0;left:0;right:var(--panel-w);width:auto;height:auto;max-width:calc(100% - var(--panel-w));
+    object-fit:contain;object-position:center bottom;margin:auto}
+  body.fit-whole.overlay .slide img{right:calc(var(--panel-w) + 48px);max-width:calc(100% - var(--panel-w) - 48px)}
+  body.fit-whole .slide img{width:calc(100% - var(--panel-w));height:calc(100% - 76px)}
+  body.fit-whole.overlay .slide img{width:calc(100% - var(--panel-w) - 48px)}
+  /* thin see-through bubbles round the menu links */
+  .navs nav{gap:8px!important}
+  .navs nav a{padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(200,205,220,.08);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none;transition:background .2s,border-color .2s}
+  .navs nav a:hover{background:rgba(200,205,220,.16);border-color:rgba(233,220,192,.4)}
+  @media (max-width:1000px){ body.fit-whole .slide img{position:static;width:100%;height:100%;max-width:none;object-fit:cover} body.fit-whole .slide::before{opacity:0} }
 </style>
 </head>
 <body>
@@ -229,6 +243,7 @@
     <span class="grp"><small>Logo</small><span class="seg"><button data-k="logo" data-v="seal">Round seal</button><button data-k="logo" data-v="khanda">Khanda</button></span></span>
     <span class="grp"><small>Header</small><span class="seg"><button data-k="header" data-v="left">Logo left</button><button data-k="header" data-v="center">Logo centred</button></span></span>
     <span class="grp"><small>Keertan panel</small><span class="seg"><button data-k="layout" data-v="side">Side</button><button data-k="layout" data-v="overlay">Floating</button></span></span>
+    <span class="grp"><small>Photo fit</small><span class="seg"><button data-k="fit" data-v="fill">Fill screen</button><button data-k="fit" data-v="whole">Whole photo</button></span></span>
     <span class="grp"><small>Photo</small><span class="seg"><button data-k="photo" data-v="auto">Slideshow</button><button data-k="photo" data-v="1">1</button><button data-k="photo" data-v="2">2</button><button data-k="photo" data-v="3">3</button><button data-k="photo" data-v="4">4</button></span></span>
   </div>
 </div>
@@ -236,7 +251,7 @@
 <div class="hero-wrap">
 <header>
   <div class="bar">
-    <a class="brand" href="#"><span class="logo"><img class="l-seal" src="seal.png" alt="Akhand Kirtani Jatha"><img class="l-khanda" src="https://new.akj.org/images/main-logo.png" alt="AKJ"></span><span class="word">AKJ.org</span></a>
+    <a class="brand" href="#"><span class="logo"><img class="l-seal" src="seal.png" alt="Akhand Kirtani Jatha"><img class="l-khanda" src="https://new.akj.org/images/main-logo.png" alt="AKJ"></span><span class="word">AKJ.Org</span></a>
     <div class="navs">
       <nav class="nav-l"><a href="#">Programs</a><a href="#">Keertan</a><a href="#">Radio</a></nav>
       <nav class="nav-r"><a href="#">Shabad search</a><a href="#">Literature</a><a href="#">Gallery</a></nav>
@@ -301,7 +316,7 @@
         </ul>
 
         <div class="radio">
-          <span>📻</span><span><b>AKJ.org Radio</b>24/7 keertan</span>
+          <span>📻</span><span><b>AKJ.Org Radio</b>24/7 keertan</span>
           <button id="radioBtn">▶ Listen</button>
         </div>
       </div>
@@ -349,6 +364,7 @@
 
 <script>
   // slideshow
+  document.querySelectorAll('.slide').forEach(sl=>sl.style.setProperty('--bg',`url("${sl.querySelector('img').src}")`));
   const slides=[...document.querySelectorAll('.slide')], dots=document.getElementById('dots');
   let i=0, timer;
   slides.forEach((_,n)=>{const b=document.createElement('button');b.setAttribute('aria-label','Photo '+(n+1));b.onclick=()=>go(n);dots.appendChild(b)});
@@ -369,13 +385,14 @@
     document.querySelectorAll('#list li').forEach(li=>li.style.display=li.textContent.toLowerCase().includes(v)?'':'none')};
 
   // design options (saved in the link, so a view can be shared)
-  const defs={logo:'seal',header:'left',layout:'side',photo:'auto'};
+  const defs={logo:'seal',header:'left',layout:'side',fit:'fill',photo:'auto'};
   const st={...defs}; const qs=new URLSearchParams(location.search);
   for(const k in defs) if(qs.get(k)) st[k]=qs.get(k);
   function apply(){
     document.body.classList.toggle('logo-khanda',st.logo==='khanda');
     document.body.classList.toggle('hdr-center',st.header==='center');
     document.body.classList.toggle('overlay',st.layout==='overlay');
+    document.body.classList.toggle('fit-whole',st.fit==='whole');
     document.querySelectorAll('.opts button').forEach(b=>b.classList.toggle('on',st[b.dataset.k]===b.dataset.v));
     if(st.photo==='auto'){go(i)}else{go(+st.photo-1);clearInterval(timer)}
     const q=new URLSearchParams(); for(const k in defs) if(st[k]!==defs[k]) q.set(k,st[k]);
