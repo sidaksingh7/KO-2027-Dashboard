@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Darbar-e-Khalsa – OBS Lower Third v3</title>
+<!--
+  Version 3: soft see-through band (lighter look). OBS Browser Source: 1920 x 1080 (it also scales to other widths).
+  Optional URL settings (after ?, joined with &):
+    en=...   English top line      pa=...   Punjabi second line
+    live=0   hides the "LIVE:" in front of the top line (for recordings)
+    show=N   freeze the bottom line on one message (0 Punjabi, 1 Instagram, 2 SoundCloud)
+-->
+<style>
+@font-face{font-family:'GHP Full Demi';src:url(dek/fonts/GHP-Full-Demi.ttf);unicode-range:U+0A00-0A7F}
+@font-face{font-family:Marcellus;src:url(dek/fonts/Marcellus-Regular.woff2)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(dek/fonts/Montserrat-600.woff2)}
+@font-face{font-family:Montserrat;font-weight:700;src:url(dek/fonts/Montserrat-700.woff2)}
+:root{--navy:11,22,48;--royal:19,41,75;--gold-light:#d9bd84;--crimson:#b3262d;--gold:#b08a4e;--beige:#e9dcc0;--cream:#f3e2b8;--white:#fff}
+html{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+body{margin:0;position:absolute;left:0;bottom:0;width:1920px;height:1080px;background:transparent;overflow:hidden;transform-origin:0 100%}
+
+.band{position:absolute;left:0;right:0;bottom:0;height:190px;
+  background:linear-gradient(to top,rgba(var(--navy),.82) 0%,rgba(var(--navy),.62) 62%,rgba(var(--navy),0) 100%);
+  animation:in .7s ease-out both}
+.logo{position:absolute;left:44px;bottom:18px;width:136px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.rows{position:absolute;left:210px;right:56px;bottom:0;height:150px;display:flex;flex-direction:column}
+.row{display:flex;align-items:center;height:74px}
+.row1{border-bottom:1px solid rgba(233,220,192,.38)}
+.slash{flex:none;width:10px;height:38px;background:var(--beige);transform:skewX(-22deg);border-radius:1px;margin-right:22px;opacity:.9}
+.en{font:400 40px/1 Marcellus,serif;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.en b{font:700 30px/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--cream);margin-right:14px}
+.clock{margin-left:auto;display:flex;align-items:center;flex:none;padding-left:30px;
+  font:600 32px/1 Montserrat,sans-serif;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.clock .slash{margin:0 24px 0 30px}
+.pa{font:400 46px/1 'GHP Full Demi',Marcellus,serif;color:var(--gold-light);white-space:nowrap;padding-left:32px;
+  text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.row2{position:relative}
+.item{position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;opacity:0;transition:opacity .8s ease}
+.item.on{opacity:1}
+.msg{font:400 33px/1 Marcellus,serif;color:rgba(255,255,255,.88);white-space:nowrap;padding-left:32px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.msg b{font:400 33px/1 Marcellus,serif;color:var(--gold-light)}
+
+@keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <img class="logo" src="dek/logo/DEK-logo-white.png" alt="Darbar-e-Khalsa">
+  <div class="rows">
+    <div class="row row1">
+      <span class="slash"></span>
+      <span class="en" id="en">Darbar-e-Khalsa Annual Shaheedi Smagam 2026</span>
+      <div class="clock">
+        <span id="date"></span>
+        <span class="slash"></span>
+        <span id="time"></span>
+      </div>
+    </div>
+    <div class="row row2">
+      <div class="item on"><span class="pa" id="pa">ਸ਼ਹੀਦੀ ਸਮਾਗਮ ਅਤੇ ਕੀਰਤਨ ਦਰਬਾਰ</span></div>
+      <div class="item"><span class="msg">For more updates, please follow us on Instagram <b>@darbarekhalsa</b></span></div>
+      <div class="item"><span class="msg">For kirtan recordings, follow <b>@khalsasounds</b> on Instagram &amp; SoundCloud</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const p = new URLSearchParams(location.search);
+const enEl = document.getElementById('en');
+if (p.get('en')) enEl.textContent = p.get('en');
+if (p.get('live') !== '0') { const b = document.createElement('b'); b.textContent = 'LIVE:'; enEl.prepend(b); }
+if (p.get('pa')) document.getElementById('pa').textContent = p.get('pa');
+
+const dateEl = document.getElementById('date'), timeEl = document.getElementById('time');
+function tick() {
+  const d = new Date();
+  const wd = d.toLocaleDateString('en-US', { weekday: 'short' });
+  const dm = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  dateEl.textContent = `${wd}, ${dm}`;
+  timeEl.textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+tick();
+setInterval(tick, 1000);
+
+// Bottom line: switch between the Punjabi title and the follow messages every 8 seconds.
+const items = [...document.querySelectorAll('.row2 .item')];
+let cur = 0;
+function show(n) { items.forEach((el, i) => el.classList.toggle('on', i === n)); cur = n; }
+if (p.has('show')) show(Math.min(items.length - 1, Math.max(0, +p.get('show') || 0)));
+else setInterval(() => show((cur + 1) % items.length), 8000);
+
+// Fit the 1920-wide design to whatever width the OBS source is set to, pinned to the bottom.
+function fit() { document.body.style.transform = `scale(${innerWidth / 1920})`; }
+fit();
+addEventListener('resize', fit);
+</script>
+</body>
+</html>
